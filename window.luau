@@ -113,7 +113,9 @@ register_commands()
 -- `#` 固定在标题栏右上角，紧挨 tab bar 右侧那排按钮的左边。
 -- Stencil 把 footer 的子元素裁在 footer 自己的框里。只写 position:fixed 时，
 -- 布局在 y=6，但画不出来。把 footer 拉成全窗透明层，行仍贴底，# 才能画在标题栏上。
--- z-index 31 比 #tabbar 的 30 高一层，避免被标题栏盖住。right: 224px 让 28px 的盒子落在工具按钮左边。
+-- z-index 31 比 #tabbar 的 30 高一层，避免被标题栏盖住。
+-- right 用 AX 量：窗口宽 1920，块组左缘 x=1674（「文件」按钮）。
+-- right = 1920 - 1674 + 2 = 248，28px 盒子右缘在 1672，离块组 2px。
 tern.chrome.status(function(_pane)
 	return {
 		{
@@ -136,7 +138,7 @@ footer#widgetbar {
 	position: fixed;
 	pointer-events: auto;
 	top: 6px;
-	right: 224px;
+	right: 248px;
 	z-index: 40;
 	width: 28px;
 	height: 28px;
